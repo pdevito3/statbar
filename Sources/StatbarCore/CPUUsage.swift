@@ -20,7 +20,6 @@ public struct CPUUsage: Equatable, Sendable {
     public let perCore: [Double]
 
     public var total: Double { user + system }
-    public var idle: Double { max(0, 1 - total) }
 
     /// Returns `nil` when the readings cannot be compared: no tick elapsed, or the core count changed.
     public init?(from earlier: [CPUTicks], to later: [CPUTicks]) {

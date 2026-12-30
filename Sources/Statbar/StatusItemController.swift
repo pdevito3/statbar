@@ -22,6 +22,8 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
             itemView.frame = button.bounds
             itemView.autoresizingMask = [.width, .height]
             button.addSubview(itemView)
+            // The window server then converts colors to the display. Conversion in this process cost 1 to 2 MB.
+            button.window?.colorSpace = .sRGB
         }
         show(MenuBarSummary(cpu: nil, memory: nil, storage: nil))
         model.onSummaryChange = { [weak self] in self?.show($0) }
@@ -54,6 +56,7 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         popover.delegate = self
         self.popover = popover
         popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        content.view.window?.colorSpace = .sRGB
         content.view.window?.makeKey()
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self, let key = PopoverKey(event), press(key) else { return event }

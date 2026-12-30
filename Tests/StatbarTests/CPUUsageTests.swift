@@ -14,7 +14,6 @@ struct CPUUsageTests {
         #expect(usage.user == 0.2)
         #expect(usage.system == 0.05)
         #expect(usage.total == 0.25)
-        #expect(usage.idle == 0.75)
         #expect(usage.perCore == [0.4, 0.1])
     }
 
